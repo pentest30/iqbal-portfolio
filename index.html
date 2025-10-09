@@ -667,6 +667,28 @@
                 }
             });
         });
+		// Ajoutez ce script dans votre page
+async function trackVisitor() {
+  const data = {
+    timestamp: new Date().toISOString(),
+    page: window.location.href,
+    referrer: document.referrer,
+    userAgent: navigator.userAgent,
+    language: navigator.language,
+    screenResolution: `${screen.width}x${screen.height}`
+  };
+
+  // Utilisez Google Apps Script Web App
+  await fetch('https://docs.google.com/spreadsheets/d/1iP2-wJHKIMPzev5u2asTESTC-sZXEnjcZlcB71gl67I/edit?usp=sharing', {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+}
+
+// Appelez au chargement de la page
+window.addEventListener('load', trackVisitor);
     </script>
 </body>
 </html>
