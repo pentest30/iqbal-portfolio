@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iqbal Baouche - Consultant .NET & Agentic AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #512bd4;
+            --secondary: #00d4ff;
+            --dark: #0a0e27;
+            --light: #f8f9fa;
+            --accent: #ff6b35;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .language-switch:hover {
+            transform: scale(1.05);
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1f3a 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            opacity: 0.3;
+            animation: pulse 8s infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            opacity: 0.2;
+            animation: pulse 6s infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 40px;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, white 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #b8c1ec;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #94a3d3;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #7b4ce8 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(81, 43, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--dark);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .tech-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .experience {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -47px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .period {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact h2::after {
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .services-grid, .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switch" onclick="toggleLanguage()">
+        <span id="lang-btn">🇬🇧 EN</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="lang-fr">Iqbal Baouche</h1>
+            <h1 class="lang-en hidden">Iqbal Baouche</h1>
+            
+            <p class="subtitle lang-fr">Consultant .NET Full Stack & Agentic AI</p>
+            <p class="subtitle lang-en hidden">.NET Full Stack & Agentic AI Consultant</p>
+            
+            <p class="description lang-fr">
+                Plus de 10 ans d'expérience dans le développement d'applications d'entreprise complexes. 
+                Je vous accompagne de A à Z : de la conception architecturale au déploiement en production, 
+                en passant par l'intégration d'IA agentique pour automatiser vos processus métier.
+            </p>
+            <p class="description lang-en hidden">
+                Over 10 years of experience in developing complex enterprise applications. 
+                I guide you from A to Z: from architectural design to production deployment, 
+                including agentic AI integration to automate your business processes.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary lang-fr">Démarrer un projet</a>
+                <a href="#contact" class="btn btn-primary lang-en hidden">Start a project</a>
+                
+                <a href="#services" class="btn btn-secondary lang-fr">Mes services</a>
+                <a href="#services" class="btn btn-secondary lang-en hidden">My services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="lang-fr">Services de Consulting</h2>
+        <h2 class="lang-en hidden">Consulting Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3 class="lang-fr">Architecture & Conception</h3>
+                <h3 class="lang-en hidden">Architecture & Design</h3>
+                <p class="lang-fr">
+                    Conception d'architectures évolutives avec Clean Architecture, DDD, microservices et patterns avancés. 
+                    Audit et refactoring de systèmes existants.
+                </p>
+                <p class="lang-en hidden">
+                    Design of scalable architectures with Clean Architecture, DDD, microservices and advanced patterns. 
+                    Audit and refactoring of existing systems.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3 class="lang-fr">Développement Full Stack</h3>
+                <h3 class="lang-en hidden">Full Stack Development</h3>
+                <p class="lang-fr">
+                    Développement d'applications .NET Core/8, Angular 16+, API REST, bases de données SQL Server. 
+                    Solutions ERP, e-commerce et SaaS sur mesure.
+                </p>
+                <p class="lang-en hidden">
+                    Development of .NET Core/8, Angular 16+, REST APIs, SQL Server databases. 
+                    Custom ERP, e-commerce and SaaS solutions.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3 class="lang-fr">Intégration Agentic AI</h3>
+                <h3 class="lang-en hidden">Agentic AI Integration</h3>
+                <p class="lang-fr">
+                    Implémentation d'agents IA intelligents pour automatiser vos workflows métier, 
+                    traitement de documents, chatbots avancés et systèmes de décision autonomes. 
+                    Expertise en n8n pour créer des flux d'automatisation complexes et intelligents.
+                </p>
+                <p class="lang-en hidden">
+                    Implementation of intelligent AI agents to automate your business workflows, 
+                    document processing, advanced chatbots and autonomous decision systems. 
+                    Expertise in n8n for creating complex and intelligent automation flows.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚀</div>
+                <h3 class="lang-fr">DevOps & Déploiement</h3>
+                <h3 class="lang-en hidden">DevOps & Deployment</h3>
+                <p class="lang-fr">
+                    CI/CD avec Azure DevOps, conteneurisation Docker, orchestration Kubernetes, 
+                    monitoring et optimisation des performances en production.
+                </p>
+                <p class="lang-en hidden">
+                    CI/CD with Azure DevOps, Docker containerization, Kubernetes orchestration, 
+                    monitoring and production performance optimization.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👥</div>
+                <h3 class="lang-fr">Leadership Technique</h3>
+                <h3 class="lang-en hidden">Technical Leadership</h3>
+                <p class="lang-fr">
+                    Accompagnement d'équipes de développement, revues de code, mentoring, 
+                    mise en place de bonnes pratiques (TDD, BDD, code quality).
+                </p>
+                <p class="lang-en hidden">
+                    Development team coaching, code reviews, mentoring, 
+                    implementation of best practices (TDD, BDD, code quality).
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3 class="lang-fr">Systèmes Distribués</h3>
+                <h3 class="lang-en hidden">Distributed Systems</h3>
+                <p class="lang-fr">
+                    Architecture événementielle avec RabbitMQ, Azure Service Bus, 
+                    Event Sourcing, CQRS et gestion de la scalabilité horizontale.
+                </p>
+                <p class="lang-en hidden">
+                    Event-driven architecture with RabbitMQ, Azure Service Bus, 
+                    Event Sourcing, CQRS and horizontal scalability management.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack">
+        <h2 class="lang-fr">Stack Technique</h2>
+        <h2 class="lang-en hidden">Technical Stack</h2>
+        
+        <div class="tech-grid">
+            <div class="tech-item">
+                <strong>.NET 8</strong>
+                <span>Backend</span>
+            </div>
+            <div class="tech-item">
+                <strong>Angular 16+</strong>
+                <span>Frontend</span>
+            </div>
+            <div class="tech-item">
+                <strong>SQL Server</strong>
+                <span>Database</span>
+            </div>
+            <div class="tech-item">
+                <strong>Azure</strong>
+                <span>Cloud</span>
+            </div>
+            <div class="tech-item">
+                <strong>RabbitMQ</strong>
+                <span>Messaging</span>
+            </div>
+            <div class="tech-item">
+                <strong>Docker</strong>
+                <span>Containers</span>
+            </div>
+            <div class="tech-item">
+                <strong>Kubernetes</strong>
+                <span>Orchestration</span>
+            </div>
+            <div class="tech-item">
+                <strong>OpenAI APIs</strong>
+                <span>AI/LLM</span>
+            </div>
+            <div class="tech-item">
+                <strong>n8n</strong>
+                <span>Automation</span>
+            </div>
+            <div class="tech-item">
+                <strong>Elasticsearch</strong>
+                <span>Search</span>
+            </div>
+            <div class="tech-item">
+                <strong>Redis</strong>
+                <span>Caching</span>
+            </div>
+            <div class="tech-item">
+                <strong>Hangfire</strong>
+                <span>Jobs</span>
+            </div>
+            <div class="tech-item">
+                <strong>Xunit/TDD</strong>
+                <span>Testing</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience">
+        <h2 class="lang-fr">Expérience Clé</h2>
+        <h2 class="lang-en hidden">Key Experience</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Tech Lead & Team Lead - Netcom Group</h3>
+                <p class="period">Mars 2023 - Présent</p>
+                <p class="lang-fr">
+                    Direction technique du projet Centrex (plateforme SaaS de communication unifiée). 
+                    Gestion d'équipe, architecture microservices, intégration RabbitMQ, 
+                    implémentation OpenIddict pour l'authentification SSO.
+                </p>
+                <p class="lang-en hidden">
+                    Technical direction of Centrex project (unified communication SaaS platform). 
+                    Team management, microservices architecture, RabbitMQ integration, 
+                    OpenIddict implementation for SSO authentication.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Tech Lead - Hydrapharm Group</h3>
+                <p class="period">Septembre 2020 - Février 2023</p>
+                <p class="lang-fr">
+                    Développement d'une solution Mini-ERP pour la distribution pharmaceutique. 
+                    Architecture Clean Architecture, intégration Microsoft AX 2012, 
+                    gestion de modules critiques (ventes, quotas, CRM).
+                </p>
+                <p class="lang-en hidden">
+                    Development of a Mini-ERP solution for pharmaceutical distribution. 
+                    Clean Architecture, Microsoft AX 2012 integration, 
+                    management of critical modules (sales, quotas, CRM).
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Développeur Full Stack - Sirius-Net</h3>
+                <h3 class="lang-en hidden">Full Stack Developer - Sirius-Net</h3>
+                <p class="period">Octobre 2017 - Septembre 2020</p>
+                <p class="lang-fr">
+                    Solution de gestion de flotte Vehizen. Développement avec Azure (Service Bus, CosmosDB, Blob Storage), 
+                    optimisation des performances, refactoring avec design patterns.
+                </p>
+                <p class="lang-en hidden">
+                    Vehizen fleet management solution. Development with Azure (Service Bus, CosmosDB, Blob Storage), 
+                    performance optimization, refactoring with design patterns.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="lang-fr">Discutons de Votre Projet</h2>
+        <h2 class="lang-en hidden">Let's Discuss Your Project</h2>
+        
+        <p class="lang-fr" style="font-size: 1.2rem; margin-bottom: 30px; color: #b8c1ec;">
+            Prêt à transformer vos idées en solutions innovantes ? Contactez-moi pour un audit gratuit.
+        </p>
+        <p class="lang-en hidden" style="font-size: 1.2rem; margin-bottom: 30px; color: #b8c1ec;">
+            Ready to transform your ideas into innovative solutions? Contact me for a free audit.
+        </p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <span style="font-size: 2rem;">📧</span>
+                <a href="mailto:iqbal.baouche@univ-dbkm.dz">iqbal.baouche@univ-dbkm.dz</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 2rem;">📱</span>
+                <a href="tel:+213657681470">+213 657 681 470</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 2rem;">💼</span>
+                <a href="https://www.linkedin.com/in/iqbal-baouche/" target="_blank">LinkedIn</a>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 2rem;">💻</span>
+                <a href="https://github.com/pentest30" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentLang = 'fr';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            
+            document.querySelectorAll('.lang-fr').forEach(el => {
+                el.classList.toggle('hidden', currentLang !== 'fr');
+            });
+            
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.classList.toggle('hidden', currentLang !== 'en');
+            });
+            
+            document.getElementById('lang-btn').textContent = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
